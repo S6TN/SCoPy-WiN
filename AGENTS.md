@@ -93,6 +93,11 @@ Shift → conversions, Ctrl → tools, Alt → actions.
   on `windows-latest` (as CI does) needs none of this.
 - Wine refuses a prefix it does not own (e.g. `/tmp`). Use `$HOME/...` and run
   under `xvfb-run`, because WiX wants a display.
+- **The repo must be public for auto-update to work.** `electron-updater`
+  downloads Release assets anonymously; a private repo returns 404 and every
+  installed app shows "Update check failed". Never embed a token in the app to
+  work around this — that ships a credential to every user. Keep this in mind
+  when changing repo visibility.
 
 ## Verifying changes
 

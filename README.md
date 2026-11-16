@@ -78,6 +78,19 @@ The app reads `latest.yml` from the newest Release. `electron-updater` only
 supports the NSIS (`.exe`) target for Windows, so the MSI is deliberately a
 manual/enterprise deployment path.
 
+### The repo must be public for auto-update to work
+
+Auto-update downloads Release assets **anonymously**, with no credentials. If
+this repository is private, those requests return `404` and every installed app
+shows "Update check failed".
+
+Make the repository public (Settings → General → Danger Zone → Change
+visibility) before relying on auto-update. The alternative — embedding a GitHub
+token in the app — would ship a credential to every user, so do not do that.
+
+Installing still works while the repo is private: you just have to be signed in
+to GitHub and download the installer from the Releases page by hand.
+
 ### Cut a release
 
 ```bash
