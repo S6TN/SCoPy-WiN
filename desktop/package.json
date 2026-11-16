@@ -1,0 +1,83 @@
+{
+  "name": "tangerine",
+  "productName": "Tangerine",
+  "version": "1.0.0",
+  "description": "The zero-click offline file converter for Windows.",
+  "author": {
+    "name": "Leap Studio",
+    "email": "hello@leapstudio.io"
+  },
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/S6TN/SCoPy-WiN.git"
+  },
+  "main": "src/main.cjs",
+  "scripts": {
+    "sync-site": "node scripts/sync-site.mjs",
+    "start": "npm run sync-site && electron .",
+    "dist": "npm run sync-site && electron-builder --win --publish never",
+    "dist:publish": "npm run sync-site && electron-builder --win --publish always"
+  },
+  "devDependencies": {
+    "electron": "^45.3.3",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "build": {
+    "appId": "com.leapstudio.tangerine",
+    "productName": "Tangerine",
+    "copyright": "Copyright © Leap Studio",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "site/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "msi",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Tangerine-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tangerine"
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tangerine"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "S6TN",
+        "repo": "SCoPy-WiN",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

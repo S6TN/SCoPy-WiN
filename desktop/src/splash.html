@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'"
+    />
+    <title>Tangerine</title>
+    <link rel="stylesheet" href="splash.css" />
+  </head>
+  <body>
+    <main class="splash" id="splash">
+      <div class="glow" aria-hidden="true"></div>
+
+      <div class="mark">
+        <img src="../build/icon.png" alt="" width="112" height="112" />
+        <span class="pulse" aria-hidden="true"></span>
+      </div>
+
+      <h1 class="wordmark">Tangerine</h1>
+      <p class="tagline">The zero-click offline file converter</p>
+
+      <div class="progress" role="progressbar" aria-label="Starting Tangerine">
+        <span class="bar" id="bar"></span>
+      </div>
+      <p class="status" id="status" aria-live="polite">Starting up…</p>
+
+      <dl class="facts" aria-label="At a glance">
+        <div><dt>Shift</dt><dd>Convert</dd></div>
+        <div><dt>Ctrl</dt><dd>Tools</dd></div>
+        <div><dt>Alt</dt><dd>Actions</dd></div>
+      </dl>
+
+      <p class="note">Everything runs on your PC. Nothing is uploaded.</p>
+      <p class="version" id="version"></p>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(location.search);
+      const version = params.get("v");
+      if (version) document.getElementById("version").textContent = "Version " + version;
+
+      const steps = [
+        "Starting up…",
+        "Loading the interface…",
+        "Checking for updates…",
+        "Ready.",
+      ];
+      const bar = document.getElementById("bar");
+      const status = document.getElementById("status");
+      const splash = document.getElementById("splash");
+      let i = 0;
+      const tick = () => {
+        i = Math.min(i + 1, steps.length - 1);
+        status.textContent = steps[i];
+        bar.style.width = ((i + 1) / steps.length) * 100 + "%";
+      };
+      const setStatus = (text) => {
+        status.textContent = text;
+        if (text === "Ready.") {
+          clearInterval(timer);
+          bar.style.width = "100%";
+          splash.classList.add("is-ready");
+        }
+      };
+      bar.style.width = "25%";
+      const timer = setInterval(tick, 650);
+
+      window.addEventListener("message", (event) => {
+        if (event.data?.type === "splash:status") setStatus(event.data.text);
+      });
+
+      if (window.splashBridge) {
+        window.splashBridge.onStatus(setStatus);
+      }
+    </script>
+  </body>
+</html>

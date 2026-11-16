@@ -1,0 +1,65 @@
+# Builds the Windows installers and publishes them to a GitHub Release.
+#
+# Triggers
+#   - push a tag like v1.0.1  -> build + publish a Release
+#   - manual run             -> build + upload artifacts only
+#
+# The app reads that Release (latest.yml) with electron-updater, so any new
+# tag shows up inside the app as an update.
+name: Release Windows app
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # MSI needs the WiX toolset, which only runs on Windows.
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync the bundled site
+        run: npm run sync-site
+
+      - name: Build installers (and publish on tags)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            npx electron-builder --win --publish always
+          else
+            npx electron-builder --win --publish never
+          fi
+
+      - name: Upload installers as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tangerine-windows
+          path: |
+            desktop/release/*.exe
+            desktop/release/*.msi
+            desktop/release/latest.yml
+          if-no-files-found: error
