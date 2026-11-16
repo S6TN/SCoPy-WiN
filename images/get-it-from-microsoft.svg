@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="40" viewBox="0 0 156 40" role="img" aria-label="Get it from Microsoft">
+  <title>Get_it_from_Microsoft_badge</title>
+  <rect x="0.5" y="0.5" width="155" height="39" rx="6" fill="#111111" stroke="#5a5a5a"/>
+  <g transform="translate(14 11)">
+    <rect x="0" y="0" width="8.5" height="8.5" fill="#f25022"/>
+    <rect x="9.5" y="0" width="8.5" height="8.5" fill="#7fba00"/>
+    <rect x="0" y="9.5" width="8.5" height="8.5" fill="#00a4ef"/>
+    <rect x="9.5" y="9.5" width="8.5" height="8.5" fill="#ffb900"/>
+  </g>
+  <text x="40" y="16.5" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="9" font-weight="400" letter-spacing="0.2">Get it from</text>
+  <text x="40" y="31" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.2">Microsoft</text>
+</svg>
